@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Meal Suggestions</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f7f2;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1, h2 {
+            color: #198754;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .food {
+            background: #f0f7f2;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Admin Meal Suggestions</h1>
+    <p>Add food suggestions for users.</p>
+
+    <form action="/admin/suggestions" method="post">
+
+        <label>Meal Type</label>
+        <select name="mealType" required>
+            <option value="">Select Meal</option>
+            <option>Breakfast</option>
+            <option>Lunch</option>
+            <option>Dinner</option>
+        </select>
+
+        <label>Food Name</label>
+        <input type="text" name="foodName"
+               placeholder="Enter food name" required>
+
+        <label>Approximate Calories</label>
+        <input type="number" name="calories"
+               step="0.1" min="0" required>
+
+        <button type="submit">Add Suggestion</button>
+
+    </form>
+
+    <h2>Added Suggestions</h2>
+
+    <div th:each="food : ${suggestions}" class="food">
+        <strong th:text="${food.mealType}"></strong> -
+        <span th:text="${food.foodName}"></span>
+        (<span th:text="${food.calories}"></span> calories)
+    </div>
+
+    <a href="/suggestions">View User Suggestions</a>
+
+</div>
+
+</body>
+</html>

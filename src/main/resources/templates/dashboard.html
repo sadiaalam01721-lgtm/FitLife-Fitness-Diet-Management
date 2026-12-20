@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>FitLife Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f6f2;
+            color: #333;
+        }
+
+        header {
+            background: #285c43;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #477d60;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .welcome h1 {
+            color: #285c43;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 15px 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000010;
+        }
+
+        h2 {
+            color: #285c43;
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .info {
+            background: #f1f6f2;
+            padding: 13px;
+            border-radius: 7px;
+        }
+
+        .info strong {
+            color: #285c43;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #285c43;
+            color: white;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .buttons a {
+            background: #285c43;
+            color: white;
+            padding: 10px 17px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .buttons a:hover {
+            background: #477d60;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .progress-card {
+            background: #e8f2eb;
+            padding: 20px;
+            text-align: center;
+            border-radius: 9px;
+        }
+
+        .progress-card h3 {
+            color: #285c43;
+            font-size: 28px;
+            margin: 5px;
+        }
+
+        .empty {
+            color: #777;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>FitLife</h2>
+    <a href="/logout">Logout</a>
+</header>
+
+<section class="welcome">
+    <h1>
+        Welcome,
+        <span th:text="${user.fullName}">User</span>!
+    </h1>
+    <p>Your Personal Fitness and Diet Dashboard</p>
+</section>
+
+<div class="container">
+
+    <!-- PERSONAL INFORMATION -->
+    <div class="section">
+        <h2>My Personal Information</h2>
+
+        <div class="info-grid">
+
+            <div class="info">
+                <strong>Full Name:</strong>
+                <span th:text="${user.fullName}"></span>
+            </div>
+
+            <div class="info">
+                <strong>Age:</strong>
+                <span th:text="${user.age}"></span>
+            </div>
+
+            <div class="info">
+                <strong>Gender:</strong>
+                <span th:text="${user.gender}"></span>
+            </div>
+
+            <div class="info">
+                <strong>Email:</strong>
+                <span th:text="${user.email}"></span>
+            </div>
+
+            <div class="info">
+                <strong>Phone:</strong>
+                <span th:text="${user.phone}"></span>
+            </div>
+
+            <div class="info">
+                <strong>Fitness Level:</strong>
+                <span th:text="${user.fitnessLevel}"></span>
+            </div>
+
+            <div class="info">
+                <strong>Weight:</strong>
+                <span th:text="${user.weight}"></span> kg
+            </div>
+
+            <div class="info">
+                <strong>Height:</strong>
+                <span th:text="${user.height}"></span> cm
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <a href="/profile">Edit Profile</a>
+        </div>
+    </div>
+
+    <!-- FITNESS GOALS -->
+    <div class="section">
+        <h2>My Fitness Goals</h2>
+
+        <div th:if="${#lists.isEmpty(goals)}">
+            <p class="empty">No fitness goals added yet.</p>
+        </div>
+
+        <ul>
+            <li th:each="goal : ${goals}"
+                th:text="${goal.goalName}">
+            </li>
+        </ul>
+
+        <div class="buttons">
+            <a href="/goals">Add / Manage Goals</a>
+        </div>
+    </div>
+
+    <!-- WORKOUT DETAILS -->
+    <div class="section">
+        <h2>My Workout Details</h2>
+
+        <p th:if="${#lists.isEmpty(workouts)}" class="empty">
+            No workout records added yet.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(workouts)}">
+            <tr>
+                <th>Exercise</th>
+                <th>Duration</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            <tr th:each="workout : ${workouts}">
+                <td th:text="${workout.exercise}"></td>
+                <td th:text="${workout.duration} + ' minutes'"></td>
+                <td th:text="${workout.workoutDate}"></td>
+                <td th:text="${workout.status}"></td>
+            </tr>
+        </table>
+
+        <div class="buttons">
+            <a href="/workouts">Add Workout</a>
+        </div>
+    </div>
+
+    <!-- MEAL DETAILS -->
+    <div class="section">
+        <h2>My Meal Details</h2>
+
+        <p th:if="${#lists.isEmpty(meals)}" class="empty">
+            No meal records added yet.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(meals)}">
+            <tr>
+                <th>Meal Type</th>
+                <th>Food</th>
+                <th>Quantity</th>
+                <th>Approx. Calories</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            <tr th:each="meal : ${meals}">
+                <td th:text="${meal.mealType}"></td>
+                <td th:text="${meal.foodName}"></td>
+                <td th:text="${meal.quantity}"></td>
+                <td th:text="${meal.calories}"></td>
+                <td th:text="${meal.mealDate}"></td>
+                <td th:text="${meal.status}"></td>
+            </tr>
+        </table>
+
+        <div class="buttons">
+            <a href="/meals">Add / Manage Meals</a>
+        </div>
+    </div>
+
+    <!-- MEAL SUGGESTIONS -->
+    <div class="section">
+        <h2>Meal Suggestions</h2>
+
+        <h3>Breakfast</h3>
+        <ul>
+            <li th:each="item : ${suggestions}"
+                th:if="${item.mealType == 'Breakfast'}"
+                th:text="${item.foodName + ' - Approx. ' + item.calories + ' calories'}">
+            </li>
+        </ul>
+
+        <h3>Lunch</h3>
+        <ul>
+            <li th:each="item : ${suggestions}"
+                th:if="${item.mealType == 'Lunch'}"
+                th:text="${item.foodName + ' - Approx. ' + item.calories + ' calories'}">
+            </li>
+        </ul>
+
+        <h3>Dinner</h3>
+        <ul>
+            <li th:each="item : ${suggestions}"
+                th:if="${item.mealType == 'Dinner'}"
+                th:text="${item.foodName + ' - Approx. ' + item.calories + ' calories'}">
+            </li>
+        </ul>
+
+        <div class="buttons">
+            <a href="/meals">Choose Your Food</a>
+        </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="section">
+        <h2>My Progress</h2>
+
+        <div class="progress-grid">
+
+            <div class="progress-card">
+                <p>Total Workout Records</p>
+                <h3 th:text="${totalWorkouts}">0</h3>
+            </div>
+
+            <div class="progress-card">
+                <p>Total Meal Records</p>
+                <h3 th:text="${totalMeals}">0</h3>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <a href="/progress">View Progress</a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 FitLife - Fitness and Diet Management System
+</footer>
+
+</body>
+</html>

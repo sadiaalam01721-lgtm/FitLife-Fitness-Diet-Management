@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Suggestions | FitLife</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f0f7f2;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #198754;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .meal-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #198754;
+            margin-top: 0;
+        }
+
+        .food {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f3f8f4;
+            border-radius: 8px;
+        }
+
+        .calories {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #198754;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>FitLife Meal Suggestions</h1>
+    <p class="subtitle">
+        Explore food suggestions for your daily meals.
+    </p>
+
+    <div class="meal-card">
+        <h2>Breakfast</h2>
+
+        <div th:each="food : ${suggestions}"
+             th:if="${food.mealType == 'Breakfast'}"
+             class="food">
+
+            <strong th:text="${food.foodName}"></strong>
+            <div class="calories">
+                Approx. Calories:
+                <span th:text="${food.calories}"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="meal-card">
+        <h2>Lunch</h2>
+
+        <div th:each="food : ${suggestions}"
+             th:if="${food.mealType == 'Lunch'}"
+             class="food">
+
+            <strong th:text="${food.foodName}"></strong>
+            <div class="calories">
+                Approx. Calories:
+                <span th:text="${food.calories}"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="meal-card">
+        <h2>Dinner</h2>
+
+        <div th:each="food : ${suggestions}"
+             th:if="${food.mealType == 'Dinner'}"
+             class="food">
+
+            <strong th:text="${food.foodName}"></strong>
+            <div class="calories">
+                Approx. Calories:
+                <span th:text="${food.calories}"></span>
+            </div>
+        </div>
+    </div>
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

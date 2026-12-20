@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Profile - FitLife</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f5f1;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #285c43;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #285c43;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #285c43;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>My Profile</h2>
+
+    <form th:action="@{/profile/update}"
+          th:object="${user}" method="post">
+
+        <label>Full Name</label>
+        <input type="text" th:field="*{fullName}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Age</label>
+        <input type="number" th:field="*{age}" required>
+
+        <label>Gender</label>
+        <select th:field="*{gender}">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Phone</label>
+        <input type="text" th:field="*{phone}">
+
+        <label>Fitness Level</label>
+        <select th:field="*{fitnessLevel}">
+            <option value="">Select Level</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+
+        <label>Weight (kg)</label>
+        <input type="number" step="0.1" th:field="*{weight}">
+
+        <label>Height (cm)</label>
+        <input type="number" step="0.1" th:field="*{height}">
+
+        <button type="submit">Update Profile</button>
+
+    </form>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

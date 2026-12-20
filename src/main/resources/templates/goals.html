@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FitLife | Fitness Goals</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f1e8;
+    color: #193b2b;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #153b2b;
+    color: white;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 360px;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(15,48,33,.95),
+    rgba(15,48,33,.35)),
+    url("https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1400&auto=format&fit=crop&q=85");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 55px;
+    margin-bottom: 35px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    color: #d6dfb8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.15;
+    margin-bottom: 17px;
+}
+
+.hero p {
+    color: #e4eadf;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* SECTION */
+
+.section-title {
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 9px;
+}
+
+.subtitle {
+    color: #758176;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.panel {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 28px rgba(24,55,37,.06);
+}
+
+/* GOAL CARDS */
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid #e0e7dc;
+    border-radius: 15px;
+    background: #fafbf7;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.option:hover {
+    background: #edf3e9;
+    border-color: #577d5c;
+    transform: translateY(-2px);
+}
+
+.option input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: #24573a;
+}
+
+.option strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.option small {
+    color: #778176;
+    line-height: 1.5;
+}
+
+/* CUSTOM INPUT */
+
+.custom {
+    margin-top: 25px;
+}
+
+.custom label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.custom input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d6dfd4;
+    border-radius: 11px;
+    font-size: 15px;
+    outline: none;
+}
+
+.custom input:focus {
+    border-color: #315e3c;
+}
+
+.save {
+    margin-top: 22px;
+    padding: 15px 27px;
+    background: #1b4c32;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.save:hover {
+    background: #102f20;
+}
+
+/* SAVED GOALS */
+
+.goal-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    background: #f0f4eb;
+    border-radius: 12px;
+    margin-top: 13px;
+    font-weight: bold;
+}
+
+.delete {
+    background: #a3443d;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.empty {
+    color: #788477;
+    padding: 15px 0;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #7b877c;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    .hero {
+        padding: 30px;
+        min-height: 320px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">FitLife.</div>
+    <a href="/dashboard">← Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag">YOUR WELLNESS JOURNEY</div>
+
+            <h1>Build Better Habits.<br>Feel Your Best.</h1>
+
+            <p>
+                Set meaningful fitness goals, discover your interests
+                and create a wellness routine that works with your lifestyle.
+            </p>
+        </div>
+    </section>
+
+    <section class="panel">
+
+        <h2 class="section-title">Choose Your Fitness Goals</h2>
+
+        <p class="subtitle">
+            Select one or more goals that match your personal interests.
+        </p>
+
+        <form action="/goals" method="post">
+
+            <div class="options">
+
+                <label class="option">
+                    <input type="checkbox" name="goalNames"
+                           value="Healthy Weight Management">
+                    <span>
+                        <strong>Healthy Weight Management</strong>
+                        <small>Focus on balanced habits and overall wellness.</small>
+                    </span>
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="goalNames"
+                           value="Muscle & Strength">
+                    <span>
+                        <strong>Muscle & Strength</strong>
+                        <small>Build strength through suitable activities.</small>
+                    </span>
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="goalNames"
+                           value="General Fitness">
+                    <span>
+                        <strong>General Fitness</strong>
+                        <small>Stay active and improve everyday fitness.</small>
+                    </span>
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="goalNames"
+                           value="Improve Stamina">
+                    <span>
+                        <strong>Improve Stamina</strong>
+                        <small>Work on endurance and daily energy.</small>
+                    </span>
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="goalNames"
+                           value="Healthy Lifestyle">
+                    <span>
+                        <strong>Healthy Lifestyle</strong>
+                        <small>Build consistent and healthy daily habits.</small>
+                    </span>
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="goalNames"
+                           value="Nutrition Planning">
+                    <span>
+                        <strong>Nutrition Planning</strong>
+                        <small>Organize balanced meals and food choices.</small>
+                    </span>
+                </label>
+
+            </div>
+
+            <div class="custom">
+                <label for="customGoal">Create Your Own Goal</label>
+
+                <input type="text"
+                       id="customGoal"
+                       name="customGoal"
+                       maxlength="100"
+                       placeholder="Write your personal goal here...">
+            </div>
+
+            <button type="submit" class="save">
+                + Save My Goals
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 class="section-title">My Saved Goals</h2>
+
+        <p class="subtitle">
+            Keep track of the goals you have selected.
+        </p>
+
+        <div th:if="${#lists.isEmpty(goals)}" class="empty">
+            No goals added yet. Start by selecting your goals above.
+        </div>
+
+        <div th:each="goal : ${goals}" class="goal-item">
+
+            <span th:text="${goal.goalName}">Fitness Goal</span>
+
+            <form th:action="@{/goals/delete/{id}(id=${goal.goalId})}"
+                  method="post">
+
+                <button type="submit" class="delete">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+<div class="footer">
+    © 2026 FitLife | Your Wellness, Your Journey.
+</div>
+
+</body>
+</html>

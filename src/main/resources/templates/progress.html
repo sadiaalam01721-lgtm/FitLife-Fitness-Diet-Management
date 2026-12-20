@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Progress | FitLife</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f6ef;
+            color: #244538;
+            margin: 0;
+            text-align: center;
+        }
+        nav {
+            background: #204b3b;
+            padding: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+        .container {
+            margin: 60px auto;
+            width: 85%;
+        }
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .card {
+            background: white;
+            padding: 35px;
+            width: 220px;
+            border-radius: 12px;
+        }
+        h1 { color: #285640; }
+        h2 { font-size: 40px; color: #285640; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/goals">Goals</a>
+    <a href="/workouts">Workouts</a>
+    <a href="/meals">Meals</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<div class="container">
+    <h1>My Progress</h1>
+    <p>Track your fitness activities with FitLife.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Workouts</h3>
+            <h2 th:text="${workouts}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Meals</h3>
+            <h2 th:text="${meals}">0</h2>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

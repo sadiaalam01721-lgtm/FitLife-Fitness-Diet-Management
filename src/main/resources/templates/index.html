@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitLife | Your Wellness Journey</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#f7f8f3;color:#23432f}
+a{text-decoration:none}
+
+nav{
+height:85px;padding:0 8%;display:flex;align-items:center;
+justify-content:space-between;background:white;border-bottom:1px solid #e8eee5
+}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-icon{
+width:44px;height:44px;border-radius:14px;background:#214b35;
+display:flex;align-items:center;justify-content:center;color:#e2efd9;font-size:21px
+}
+.logo-name{font-size:29px;font-weight:800;letter-spacing:-1.5px;color:#214b35}
+.logo-name span{color:#91a97e}
+.nav-actions{display:flex;gap:14px;align-items:center}
+.nav-actions a{font-size:14px;font-weight:800;padding:12px 22px;border-radius:30px}
+.login{color:#285239}
+.register{background:#214b35;color:white}
+
+.hero{
+max-width:1200px;margin:55px auto;padding:35px 35px 35px 55px;
+display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px
+}
+.tag{
+display:inline-block;background:#e7efe2;color:#426b4b;
+padding:9px 16px;border-radius:30px;font-size:11px;
+font-weight:800;letter-spacing:1.5px
+}
+h1{
+font-family:'Playfair Display',serif;font-size:57px;
+line-height:1.17;font-weight:800;color:#21452f;margin:24px 0
+}
+h1 span{color:#8ba774}
+.description{
+font-size:16px;line-height:1.9;color:#718173;
+font-weight:500;max-width:500px
+}
+.buttons{display:flex;gap:15px;margin-top:30px;flex-wrap:wrap}
+.btn{
+padding:15px 25px;border-radius:30px;font-size:14px;
+font-weight:800;display:inline-flex;align-items:center;gap:10px
+}
+.primary{background:#214b35;color:white}
+.secondary{border:1px solid #cbd8c6;color:#31583c;background:white}
+.primary:hover{background:#376c49}
+.secondary:hover{background:#edf3e9}
+
+.visual{
+min-height:420px;border-radius:35px;
+background:linear-gradient(145deg,#dce9d4,#a8c49b);
+display:flex;align-items:center;justify-content:center;
+position:relative;overflow:hidden
+}
+.visual-circle{
+width:270px;height:270px;border-radius:50%;
+background:#f6f8ef;display:flex;align-items:center;
+justify-content:center;color:#356b46;font-size:125px;
+box-shadow:0 20px 60px #234b3220
+}
+.floating{
+position:absolute;background:white;padding:15px 19px;
+border-radius:16px;box-shadow:0 8px 25px #234b3215;
+font-size:13px;font-weight:800;color:#31543a
+}
+.floating i{color:#789c67;margin-right:8px}
+.one{top:55px;left:20px}
+.two{bottom:60px;right:15px}
+
+.benefits{
+max-width:1100px;margin:30px auto 70px;
+display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0 25px
+}
+.benefit{
+background:white;border:1px solid #e8eee5;border-radius:18px;
+padding:25px;text-align:center
+}
+.benefit i{font-size:25px;color:#668b58;margin-bottom:13px}
+.benefit h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.benefit p{font-size:13px;color:#839083;line-height:1.7;font-weight:500}
+
+footer{
+padding:25px;text-align:center;color:#829083;
+font-size:13px;font-weight:600;background:white
+}
+
+@media(max-width:750px){
+nav{padding:0 5%;height:75px}
+.logo-name{font-size:24px}
+.nav-actions{gap:5px}
+.nav-actions a{padding:10px 13px;font-size:12px}
+.hero{grid-template-columns:1fr;margin:25px auto;padding:25px}
+h1{font-size:42px}
+.visual{min-height:300px}
+.visual-circle{width:200px;height:200px;font-size:90px}
+.benefits{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+        <div class="logo-name">Fit<span>Life.</span></div>
+    </div>
+
+    <div class="nav-actions">
+        <a href="/login" class="login">Login</a>
+        <a href="/register" class="register">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <span class="tag">WELLNESS · FITNESS · BALANCE</span>
+
+        <h1>Make Your Health<br>
+        Your <span>Priority.</span></h1>
+
+        <p class="description">
+        Welcome to FitLife — your personal fitness and diet management
+        companion. Track workouts, plan nutritious meals, manage your
+        fitness goals and build healthier habits every day.
+        </p>
+
+        <div class="buttons">
+            <a href="/register" class="btn primary">
+                Start Your Journey <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="/login" class="btn secondary">
+                Sign In <i class="fa-solid fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="visual">
+        <div class="visual-circle">
+            <i class="fa-solid fa-seedling"></i>
+        </div>
+        <div class="floating one">
+            <i class="fa-solid fa-heart"></i> Healthy Lifestyle
+        </div>
+        <div class="floating two">
+            <i class="fa-solid fa-leaf"></i> Better Every Day
+        </div>
+    </div>
+</section>
+
+<section class="benefits">
+    <div class="benefit">
+        <i class="fa-solid fa-bullseye"></i>
+        <h3>Set Your Goals</h3>
+        <p>Create and manage your personal fitness goals.</p>
+    </div>
+
+    <div class="benefit">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h3>Track Workouts</h3>
+        <p>Keep a record of your exercise and activities.</p>
+    </div>
+
+    <div class="benefit">
+        <i class="fa-solid fa-apple-whole"></i>
+        <h3>Plan Your Meals</h3>
+        <p>Organize meals and monitor daily calories.</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 FitLife | Fitness & Diet Management System
+</footer>
+
+</body>
+</html>

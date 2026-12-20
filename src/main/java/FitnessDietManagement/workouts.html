@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Tracker | FitLife</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f7f6ef;
+            color: #244538;
+        }
+
+        nav {
+            background: #204b3b;
+            color: white;
+            padding: 17px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 13px;
+        }
+
+        .banner {
+            height: 240px;
+            background:
+                linear-gradient(rgba(20,55,42,.65), rgba(20,55,42,.65)),
+                url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=85');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 40px 8%;
+            color: white;
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .banner p {
+            font-size: 14px;
+        }
+
+        .container {
+            width: 84%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #7b887e;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e8ebe3;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 14px 0 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d9e0d8;
+            border-radius: 7px;
+            font-size: 13px;
+            outline: none;
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            border-color: #42745b;
+        }
+
+        .add-btn {
+            width: 100%;
+            background: #285640;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #376e51;
+        }
+
+        .workout {
+            padding: 15px;
+            border: 1px solid #e5eae3;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .workout h3 {
+            font-size: 14px;
+        }
+
+        .workout p {
+            font-size: 12px;
+            color: #7b887e;
+            margin-top: 5px;
+        }
+
+        .status {
+            display: inline-block;
+            font-size: 11px;
+            background: #e5f2e7;
+            color: #285640;
+            padding: 4px 9px;
+            border-radius: 15px;
+            margin-top: 7px;
+        }
+
+        .planned {
+            background: #fff0d7;
+            color: #94651f;
+        }
+
+        .delete-btn {
+            background: #a94c43;
+            color: white;
+            border: none;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px 10px;
+            color: #879188;
+            font-size: 13px;
+        }
+
+        footer {
+            background: #204b3b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 750px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .banner h1 {
+                font-size: 28px;
+            }
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav a {
+                margin-left: 9px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">FitLife</div>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/goals">Goals</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="banner">
+    <div>
+        <h1>Workout Tracker</h1>
+        <p>Record and manage your daily fitness activities.</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>Workout Management</h2>
+    <p class="description">
+        Add new workouts and view your previous activities.
+    </p>
+
+    <div class="content">
+
+        <div class="card">
+            <h2>Add Workout</h2>
+            <p class="description">Enter your workout information below.</p>
+
+            <form action="/workouts" method="post">
+
+                <label>Exercise</label>
+                <select name="exercise" id="exercise"
+                        onchange="toggleCustom()" required>
+                    <option value="">Select Exercise</option>
+                    <option value="Walking">Walking</option>
+                    <option value="Running">Running</option>
+                    <option value="Cycling">Cycling</option>
+                    <option value="Yoga">Yoga</option>
+                    <option value="Strength Training">Strength Training</option>
+                    <option value="Stretching">Stretching</option>
+                    <option value="Swimming">Swimming</option>
+                    <option value="Dance">Dance</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <div id="customBox" style="display:none;">
+                    <label>Custom Exercise</label>
+                    <input type="text" name="customExercise"
+                           placeholder="Enter exercise name" maxlength="100">
+                </div>
+
+                <label>Duration (Minutes)</label>
+                <input type="number" name="duration"
+                       min="1" max="600" required>
+
+                <label>Workout Date</label>
+                <input type="date" name="workoutDate"
+                       th:attr="max=${today}" required>
+
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="Planned">Planned</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <button type="submit" class="add-btn">Add Workout</button>
+
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Workout History</h2>
+            <p class="description">Your saved workout records.</p>
+
+            <div th:if="${#lists.isEmpty(workouts)}" class="empty">
+                No workout records available.
+            </div>
+
+            <div th:each="workout : ${workouts}" class="workout">
+
+                <div>
+                    <h3 th:text="${workout.exercise}">Walking</h3>
+
+                    <p>
+                        Duration:
+                        <span th:text="${workout.duration}">30</span> minutes
+                    </p>
+
+                    <p>
+                        Date:
+                        <span th:text="${workout.workoutDate}">Date</span>
+                    </p>
+
+                    <span class="status"
+                          th:classappend="${workout.status == 'Planned'} ? ' planned' : ''"
+                          th:text="${workout.status}">
+                        Completed
+                    </span>
+                </div>
+
+                <form th:action="@{/workouts/delete/{id}(id=${workout.workoutId})}"
+                      method="post"
+                      onsubmit="return confirm('Delete this workout?');">
+
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 FitLife | Fitness & Diet Management System
+</footer>
+
+<script>
+    function toggleCustom() {
+        const exercise = document.getElementById("exercise").value;
+        const customBox = document.getElementById("customBox");
+
+        customBox.style.display =
+            exercise === "Other" ? "block" : "none";
+    }
+</script>
+
+</body>
+</html>

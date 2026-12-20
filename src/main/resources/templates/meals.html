@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Planner | FitLife</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f7f6ef;
+            color: #244538;
+        }
+
+        nav {
+            background: #204b3b;
+            color: white;
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 12px;
+        }
+
+        .banner {
+            height: 190px;
+            background:
+                linear-gradient(rgba(25,65,48,.65), rgba(25,65,48,.65)),
+                url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=85');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 35px 8%;
+            color: white;
+        }
+
+        .banner h1 {
+            font-size: 32px;
+            margin-bottom: 7px;
+        }
+
+        .banner p {
+            font-size: 13px;
+        }
+
+        .container {
+            width: 84%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .description {
+            color: #7b887e;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 11px;
+            border: 1px solid #e8ebe3;
+            margin-bottom: 22px;
+        }
+
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .suggestion-box {
+            background: #f5f8f2;
+            border: 1px solid #e2eadf;
+            border-radius: 9px;
+            padding: 15px;
+        }
+
+        .suggestion-box h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: #285640;
+        }
+
+        .suggestion-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: white;
+            border: 1px solid #e1e8df;
+            border-radius: 7px;
+            padding: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            color: #244538;
+            font-size: 11px;
+        }
+
+        .suggestion-btn:hover {
+            border-color: #42745b;
+            background: #edf4ed;
+        }
+
+        .suggestion-btn span {
+            display: block;
+            color: #7b887e;
+            margin-top: 4px;
+        }
+
+        .no-suggestion {
+            font-size: 11px;
+            color: #879188;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 13px 0 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d9e0d8;
+            border-radius: 7px;
+            font-size: 12px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #42745b;
+        }
+
+        .add-btn {
+            width: 100%;
+            background: #285640;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .meal {
+            padding: 13px;
+            border: 1px solid #e5eae3;
+            border-radius: 8px;
+            margin-bottom: 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meal h3 {
+            font-size: 14px;
+        }
+
+        .meal p {
+            font-size: 11px;
+            color: #7b887e;
+            margin-top: 5px;
+        }
+
+        .delete-btn {
+            background: #a94c43;
+            color: white;
+            border: none;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px 10px;
+            color: #879188;
+            font-size: 13px;
+        }
+
+        .note {
+            font-size: 10px;
+            color: #829087;
+            margin-top: 6px;
+        }
+
+        footer {
+            background: #204b3b;
+            color: white;
+            text-align: center;
+            padding: 19px;
+            font-size: 12px;
+            margin-top: 45px;
+        }
+
+        @media(max-width: 750px) {
+            .content, .suggestion-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">FitLife</div>
+
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/goals">Goals</a>
+        <a href="/workouts">Workouts</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="banner">
+    <div>
+        <h1>Meal Planner</h1>
+        <p>Explore food suggestions and manage your own meal records.</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Admin Suggestions -->
+
+    <div class="card">
+
+        <h2>Food Suggestions</h2>
+
+        <p class="description">
+            Explore food ideas shared by the admin. Select any food to add it to your meal.
+        </p>
+
+        <div class="suggestion-grid">
+
+            <div class="suggestion-box">
+                <h3>Breakfast</h3>
+
+                <div th:each="item : ${suggestions}"
+                     th:if="${item.mealType == 'Breakfast'}">
+
+                    <button type="button"
+                            class="suggestion-btn"
+                            th:attr="data-type=${item.mealType},
+                                     data-food=${item.foodName},
+                                     data-calories=${item.calories}"
+                            onclick="chooseSuggestion(this)">
+
+                        <strong th:text="${item.foodName}">Food</strong>
+
+                        <span>
+                            Approx.
+                            <span th:text="${item.calories}">0</span>
+                            calories
+                        </span>
+
+                    </button>
+                </div>
+
+                <p class="no-suggestion"
+                   th:if="${suggestions.?[mealType == 'Breakfast'].isEmpty()}">
+                    No breakfast suggestions yet.
+                </p>
+            </div>
+
+            <div class="suggestion-box">
+                <h3>Lunch</h3>
+
+                <div th:each="item : ${suggestions}"
+                     th:if="${item.mealType == 'Lunch'}">
+
+                    <button type="button"
+                            class="suggestion-btn"
+                            th:attr="data-type=${item.mealType},
+                                     data-food=${item.foodName},
+                                     data-calories=${item.calories}"
+                            onclick="chooseSuggestion(this)">
+
+                        <strong th:text="${item.foodName}">Food</strong>
+
+                        <span>
+                            Approx.
+                            <span th:text="${item.calories}">0</span>
+                            calories
+                        </span>
+
+                    </button>
+                </div>
+
+                <p class="no-suggestion"
+                   th:if="${suggestions.?[mealType == 'Lunch'].isEmpty()}">
+                    No lunch suggestions yet.
+                </p>
+            </div>
+
+            <div class="suggestion-box">
+                <h3>Dinner</h3>
+
+                <div th:each="item : ${suggestions}"
+                     th:if="${item.mealType == 'Dinner'}">
+
+                    <button type="button"
+                            class="suggestion-btn"
+                            th:attr="data-type=${item.mealType},
+                                     data-food=${item.foodName},
+                                     data-calories=${item.calories}"
+                            onclick="chooseSuggestion(this)">
+
+                        <strong th:text="${item.foodName}">Food</strong>
+
+                        <span>
+                            Approx.
+                            <span th:text="${item.calories}">0</span>
+                            calories
+                        </span>
+
+                    </button>
+                </div>
+
+                <p class="no-suggestion"
+                   th:if="${suggestions.?[mealType == 'Dinner'].isEmpty()}">
+                    No dinner suggestions yet.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2>My Meal Management</h2>
+
+    <p class="description">
+        Choose suggested foods or enter your own food and save your records.
+    </p>
+
+    <div class="content">
+
+        <!-- Add Meal Form -->
+
+        <div class="card">
+
+            <h2>Add New Meal</h2>
+
+            <p class="description">Enter your meal information.</p>
+
+            <form action="/meals" method="post">
+
+                <label>Meal Type</label>
+
+                <select name="mealType" id="mealType" required>
+                    <option value="">Select Meal Type</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                    <option value="Snack">Snack</option>
+                </select>
+
+                <label>Food Name</label>
+
+                <input type="text"
+                       name="foodName"
+                       id="foodName"
+                       list="foodOptions"
+                       placeholder="Select a suggestion or type your own food"
+                       maxlength="100"
+                       required
+                       oninput="calculateCalories()">
+
+                <datalist id="foodOptions">
+                    <option value="Rice" data-calories="130"></option>
+                    <option value="Roti" data-calories="100"></option>
+                    <option value="Egg" data-calories="78"></option>
+                    <option value="Chicken" data-calories="165"></option>
+                    <option value="Fish" data-calories="120"></option>
+                    <option value="Dal" data-calories="115"></option>
+                    <option value="Milk" data-calories="150"></option>
+                    <option value="Banana" data-calories="105"></option>
+                    <option value="Apple" data-calories="95"></option>
+                    <option value="Bread" data-calories="80"></option>
+                    <option value="Vegetables" data-calories="50"></option>
+                    <option value="Oats" data-calories="150"></option>
+                    <option value="Potato" data-calories="130"></option>
+                    <option value="Orange" data-calories="62"></option>
+                </datalist>
+
+                <label>Quantity (Serving)</label>
+
+                <input type="number"
+                       name="quantity"
+                       id="quantity"
+                       min="0.1"
+                       step="0.1"
+                       value="1"
+                       required
+                       oninput="calculateCalories()">
+
+                <label>Approximate Calories</label>
+
+                <input type="number"
+                       name="calories"
+                       id="calories"
+                       min="0"
+                       step="1"
+                       value="0"
+                       required>
+
+                <p class="note">
+                    Known foods get an automatic estimate. You can enter an estimate for your own food.
+                    Values depend on serving size and preparation.
+                </p>
+
+                <label>Meal Date</label>
+
+                <input type="date"
+                       name="mealDate"
+                       id="mealDate"
+                       required>
+
+                <label>Meal Time</label>
+
+                <input type="time"
+                       name="mealTime"
+                       required>
+
+                <label>Status</label>
+
+                <select name="status" required>
+                    <option value="Planned">Planned</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <button type="submit" class="add-btn">
+                    Save My Meal
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Meal History -->
+
+        <div class="card">
+
+            <h2>My Meal History</h2>
+
+            <p class="description">
+                View your saved food records.
+            </p>
+
+            <div th:if="${#lists.isEmpty(meals)}" class="empty">
+                No meal records available.
+            </div>
+
+            <div th:each="meal : ${meals}" class="meal">
+
+                <div>
+                    <h3 th:text="${meal.mealType}">Breakfast</h3>
+
+                    <p>
+                        Food:
+                        <span th:text="${meal.foodName}">Rice</span>
+                    </p>
+
+                    <p>
+                        Quantity:
+                        <span th:text="${meal.quantity}">1</span>
+                    </p>
+
+                    <p>
+                        Date:
+                        <span th:text="${meal.mealDate}">Date</span>
+                    </p>
+
+                    <p>
+                        Time:
+                        <span th:text="${meal.mealTime}">Time</span>
+                    </p>
+
+                    <p>
+                        Approx. Calories:
+                        <span th:text="${meal.calories}">0</span>
+                    </p>
+
+                    <p>
+                        Status:
+                        <span th:text="${meal.status}">Planned</span>
+                    </p>
+                </div>
+
+                <form th:action="@{/meals/delete/{id}(id=${meal.mealId})}"
+                      method="post"
+                      onsubmit="return confirm('Delete this meal?');">
+
+                    <button type="submit" class="delete-btn">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 FitLife | Fitness & Diet Management System
+</footer>
+
+<script>
+
+    function chooseSuggestion(button) {
+
+        const type = button.dataset.type;
+        const food = button.dataset.food;
+        const calories = Number(button.dataset.calories);
+
+        document.getElementById("mealType").value = type;
+        document.getElementById("foodName").value = food;
+
+        calculateCalories(calories);
+    }
+
+    function calculateCalories(suggestionCalories) {
+
+        const foodName = document.getElementById("foodName").value.trim();
+        const quantity = Number(document.getElementById("quantity").value || 0);
+        const calorieInput = document.getElementById("calories");
+
+        let baseCalories = null;
+
+        if (suggestionCalories !== undefined) {
+            baseCalories = Number(suggestionCalories);
+        } else {
+
+            const options = document.querySelectorAll("#foodOptions option");
+
+            options.forEach(function(option) {
+                if (option.value.toLowerCase() === foodName.toLowerCase()) {
+                    baseCalories = Number(option.dataset.calories);
+                }
+            });
+
+            document.querySelectorAll(".suggestion-btn").forEach(function(button) {
+                if (button.dataset.food.toLowerCase() === foodName.toLowerCase()) {
+                    baseCalories = Number(button.dataset.calories);
+                }
+            });
+        }
+
+        if (baseCalories !== null && foodName !== "") {
+            calorieInput.value = Math.round(baseCalories * quantity);
+        } else {
+            calorieInput.value = 0;
+        }
+    }
+
+    // Set today's local date
+    const today = new Date();
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    document.getElementById("mealDate").value = localDate;
+
+</script>
+
+</body>
+</html>
